@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YouTube Summarizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>YouTube Video Summarizer</h1>
+        <p class="subtext">Paste a video link and get a concise summary using local Ollama model <code>llama3.2:1b</code>.</p>
+
+        <form method="POST">
+            <input type="text" name="youtube_url" placeholder="https://www.youtube.com/watch?v=..." value="{{ youtube_url }}" required>
+            <button type="submit">Summarize</button>
+        </form>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if summary %}
+            <h2>Summary</h2>
+            <div class="summary-box">{{ summary }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+flask
+youtube-transcript-api
+requests
+yt-dlp
+openai-whisper
+imageio-ffmpeg
